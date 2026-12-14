@@ -379,3 +379,36 @@ def test_model_reuse_when_dataset_fingerprint_unchanged(tmp_path: Path, sample_r
     assert mtime_before == mtime_after
     assert first["selected_model"] == second["selected_model"]
 
+
+def test_model_loading_recovery_on_incompatible_pickle(
+    tmp_path: Path, sample_raw_df: pd.DataFrame, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    db = DatabaseManager(tmp_path / "recover.db")
+    art_dir = tmp_path / "artifacts"
+    cleaned, stats = clean_and_preprocess(sample_raw_df)
+    db.insert_transactions_batch(cleaned)
+
+    train_and_evaluate_models(
+        db=db, artifacts_dir=art_dir, dataset_fingerprint=stats["dataset_fingerprint"], force_retrain=True
+    )
+
+    import joblib
+
+    real_load = joblib.load
+    calls = {"n": 0}
+
+    def flaky_load(path):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise AttributeError("Can't get attribute 'SimulatedMissingClass' on <module 'sklearn'>")
+        return real_load(path)
+
+    monkeypatch.setattr(joblib, "load", flaky_load)
+
+    service = ForecasterService(art_dir)
+    recovered = service.load_or_recover(db=db, dataset_fingerprint=stats["dataset_fingerprint"])
+    assert recovered is True
+    assert service.is_loaded is True
+    assert service.predict("SKU1", horizon=2)["total_predicted_units"] >= 0.0
+
+

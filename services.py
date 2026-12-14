@@ -39,22 +39,22 @@ class SalesSphereService:
         self._ensure_ready()
 
     def _ensure_ready(self) -> None:
-        """Reuse existing DB/artifacts when present; initialize automatically only if missing."""
-        needs_init = (
-            not self.db_path.exists()
-            or self.db.get_table_counts()["transactions"] == 0
-            or not self.forecaster.bundle_path.exists()
-            or not self.forecaster.metrics_path.exists()
-        )
-        if needs_init:
+        """Reuse existing DB/artifacts when present; initialize or recover automatically only if needed."""
+        needs_db_init = not self.db_path.exists() or self.db.get_table_counts()["transactions"] == 0
+        if needs_db_init:
             initialize_project(
                 data_dir=self.data_dir,
                 artifacts_dir=self.artifacts_dir,
                 db_path=self.db_path,
                 force_retrain=False,
             )
+
         if not self.forecaster.is_loaded:
-            self.forecaster.load()
+            meta = load_dataset_metadata(self.artifacts_dir / "dataset_metadata.json")
+            self.forecaster.load_or_recover(
+                db=self.db,
+                dataset_fingerprint=meta.get("dataset_fingerprint", ""),
+            )
 
     def health(self) -> Dict[str, Any]:
         counts = self.db.get_table_counts()

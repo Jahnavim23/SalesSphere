@@ -65,7 +65,10 @@ def create_app(
         storage = StorageManager(data_dir=resolved_data, artifacts_dir=resolved_artifacts)
         forecaster = ForecasterService(artifacts_dir=resolved_artifacts)
 
-        if forecaster.bundle_path.exists() and forecaster.metrics_path.exists():
+        if db.get_table_counts()["transactions"] > 0:
+            meta = load_dataset_metadata(resolved_artifacts / "dataset_metadata.json")
+            forecaster.load_or_recover(db=db, dataset_fingerprint=meta.get("dataset_fingerprint", ""))
+        elif forecaster.bundle_path.exists() and forecaster.metrics_path.exists():
             forecaster.load()
 
         app_instance.state.db = db

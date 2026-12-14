@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
+import pickle
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -376,6 +378,43 @@ class ForecasterService:
             raise FileNotFoundError(f"Metrics file not found: {self.metrics_path}")
         self.bundle = joblib.load(self.bundle_path)
         self.metrics = json.loads(self.metrics_path.read_text(encoding="utf-8"))
+
+    def load_or_recover(self, db: DatabaseManager, dataset_fingerprint: str = "") -> bool:
+        """Load saved model bundle; if incompatible with runtime libraries, regenerate once from SQLite."""
+        recovered = False
+        if self.bundle_path.exists() and self.metrics_path.exists():
+            try:
+                self.load()
+                if isinstance(self.bundle, dict) and "selected_model" in self.bundle:
+                    return False
+            except (
+                AttributeError,
+                ModuleNotFoundError,
+                ImportError,
+                ValueError,
+                TypeError,
+                EOFError,
+                KeyError,
+                pickle.UnpicklingError,
+            ) as exc:
+                logging.warning(
+                    "[SalesSphere] Incompatible model artifact at %s (%s: %s). Regenerating once using existing SQLite dataset.",
+                    self.bundle_path,
+                    type(exc).__name__,
+                    exc,
+                )
+                recovered = True
+        else:
+            recovered = True
+
+        train_and_evaluate_models(
+            db=db,
+            artifacts_dir=self.artifacts_dir,
+            dataset_fingerprint=dataset_fingerprint,
+            force_retrain=True,
+        )
+        self.load()
+        return recovered
 
     @property
     def is_loaded(self) -> bool:
