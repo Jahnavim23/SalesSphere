@@ -1,5 +1,8 @@
 # SalesSphere — Customer Experience Analytics & Sales Demand Forecasting System
 
+- **Live Demo (Streamlit Community Cloud)**: https://salessphere-jahnavi.streamlit.app
+- **GitHub Repository**: https://github.com/Jahnavim23/SalesSphere
+
 SalesSphere is an end-to-end retail intelligence, customer segmentation, and weekly demand forecasting application built with Python, SQLite, Scikit-learn, FastAPI, Streamlit, Plotly, Boto3/Moto, and Docker.
 
 It runs in **two seamless deployment modes**:
@@ -107,9 +110,10 @@ It runs in **two seamless deployment modes**:
 
 ---
 
-## 9. AWS S3 Simulation (`storage.py`)
+## 9. AWS S3 Simulation vs. Live AWS Deployment (`storage.py`)
 - Clearly distinguishes **`LOCAL`** (`STORAGE_BACKEND=local`), **`MOCK S3`** (`STORAGE_BACKEND=mock_s3` via `moto.mock_aws`), and **`LIVE AWS S3`** (`STORAGE_BACKEND=s3` via Boto3 credential chain).
-- Supports simulated bucket creation, dataset/model/report uploads & downloads, SHA-256 object integrity verification, exception handling, and local filesystem fallback (`fallback_to_local=True`) without contacting live AWS or requiring AWS credentials.
+- **Simulation Status**: Simulated S3 bucket creation, dataset/model/report uploads & downloads, SHA-256 object integrity verification, exception handling, and local filesystem fallback (`fallback_to_local=True`) are implemented and verified via Moto tests without contacting live AWS or requiring AWS credentials.
+- **Live AWS Status**: No live AWS account or billable EC2/S3 resources are provisioned; EC2/S3 deployment steps are documented in [docs/aws_deployment.md](docs/aws_deployment.md).
 
 ---
 
@@ -134,13 +138,12 @@ python run.py
 
 ---
 
-## 12. Streamlit Community Cloud Deployment
-Deploy directly at [https://share.streamlit.io/](https://share.streamlit.io/) with:
+## 12. Streamlit Community Cloud Deployment (Live)
+- **Live Website**: https://salessphere-jahnavi.streamlit.app *(deployed & verified across all four dashboard pages)*
 - **Repository**: `Jahnavim23/SalesSphere`
 - **Branch**: `main`
 - **Main file path**: `app.py`
-- **Python version**: `3.11`
-- **App URL**: `https://salessphere-jahnavi.streamlit.app` *(pending manual deployment)*
+- **Python version**: `3.11` (with pinned dependencies in `requirements.txt`, including `numpy==1.26.4`, `scikit-learn==1.5.2`, `pyarrow==17.0.0`, `streamlit==1.47.1`)
 
 On Streamlit Community Cloud, `app.py` automatically uses `SalesSphereService` (`services.py`) in embedded cloud mode with the committed SQLite database (`data/salessphere.db`) and trained model (`artifacts/forecast_models.joblib`) — no FastAPI process, Docker daemon, or AWS credentials required.
 
