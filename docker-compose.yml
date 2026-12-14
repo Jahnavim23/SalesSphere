@@ -1,0 +1,69 @@
+services:
+  init:
+    build: .
+    container_name: salessphere-init
+    command: ["python", "setup_project.py"]
+    environment:
+      - STORAGE_BACKEND=${STORAGE_BACKEND:-local}
+      - AWS_REGION=${AWS_REGION:-ap-south-1}
+      - AWS_S3_BUCKET=${AWS_S3_BUCKET:-}
+      - DATA_DIR=/app/data
+      - ARTIFACTS_DIR=/app/artifacts
+      - DB_PATH=/app/data/salessphere.db
+    volumes:
+      - salessphere_data:/app/data
+      - salessphere_artifacts:/app/artifacts
+
+  api:
+    build: .
+    container_name: salessphere-api
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "${API_HOST_PORT:-8000}:8000"
+    environment:
+      - STORAGE_BACKEND=${STORAGE_BACKEND:-local}
+      - AWS_REGION=${AWS_REGION:-ap-south-1}
+      - AWS_S3_BUCKET=${AWS_S3_BUCKET:-}
+      - DATA_DIR=/app/data
+      - ARTIFACTS_DIR=/app/artifacts
+      - DB_PATH=/app/data/salessphere.db
+    volumes:
+      - salessphere_data:/app/data
+      - salessphere_artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - salessphere_net
+
+  dashboard:
+    build: .
+    container_name: salessphere-dashboard
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
+    ports:
+      - "${UI_HOST_PORT:-8501}:8501"
+    environment:
+      - API_BASE_URL=http://api:8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    networks:
+      - salessphere_net
+
+volumes:
+  salessphere_data:
+  salessphere_artifacts:
+
+networks:
+  salessphere_net:
+    driver: bridge

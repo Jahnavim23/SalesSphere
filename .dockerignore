@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.github/
+.venv/
+venv/
+.env
+*.log
+docs/
+tests/
+data/*.db
+data/*.csv
+data/*.xlsx
+artifacts/*.joblib
+artifacts/*.json

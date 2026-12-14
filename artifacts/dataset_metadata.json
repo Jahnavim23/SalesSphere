@@ -1,0 +1,21 @@
+{
+  "dataset_source": "Synthetic Retail Dataset (UCI Online Retail Schema)",
+  "is_synthetic": true,
+  "currency": "GBP",
+  "original_records": 10220,
+  "cleaned_records": 10000,
+  "removed_records": 220,
+  "missing_key_removed": 60,
+  "cancelled_invoices_removed": 35,
+  "invalid_qty_or_price_removed": 90,
+  "duplicates_removed": 35,
+  "unique_customers": 499,
+  "unique_products": 20,
+  "unique_orders": 3753,
+  "unique_countries": 8,
+  "total_revenue": 1275184.3,
+  "date_min": "2025-01-06",
+  "date_max": "2026-01-04",
+  "preprocessing_duration_sec": 0.0499,
+  "dataset_fingerprint": "f69758b4ed75d857"
+}

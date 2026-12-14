@@ -1,0 +1,34 @@
+{
+  "dataset_source": "Synthetic Retail Dataset (UCI Online Retail Schema)",
+  "original_records": 10220,
+  "cleaned_records": 10000,
+  "preprocessing_time_ms": 53.01,
+  "model_training_duration_sec": 0.4119,
+  "selected_model": "Ridge Regression",
+  "selected_model_metrics": {
+    "model_name": "Ridge Regression",
+    "val_mae": 24.2977,
+    "val_rmse": 31.3912,
+    "val_wape": 28.05,
+    "test_mae": 60.6278,
+    "test_rmse": 68.669,
+    "test_wape": 47.03,
+    "training_duration_sec": 0.0048,
+    "prediction_latency_ms": 0.0271
+  },
+  "single_forecast_latency_ms": 10.944,
+  "api_warm_response_times_ms": {
+    "/health": 4.86,
+    "/analytics/summary": 1.82,
+    "/analytics/trends?freq=monthly": 2.09,
+    "/analytics/products?limit=10": 2.12,
+    "/customers/segments": 2.47,
+    "/products": 1.83,
+    "/forecast?product_id=SKU1005&horizon=4": 12.36,
+    "/models/metrics": 2.26,
+    "/recommendations": 1.89
+  },
+  "max_warm_api_response_ms": 12.36,
+  "avg_warm_api_response_ms": 3.52,
+  "sample_forecast_total_units": 270.51
+}

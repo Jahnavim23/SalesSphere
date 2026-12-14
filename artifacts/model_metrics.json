@@ -1,0 +1,525 @@
+{
+  "dataset_fingerprint": "f69758b4ed75d857",
+  "selected_model": "Ridge Regression",
+  "selection_criterion": "Lowest validation MAE",
+  "top_products_count": 10,
+  "top_products": [
+    {
+      "stock_code": "SKU1005",
+      "description": "Organic Cotton Tote Bag"
+    },
+    {
+      "stock_code": "SKU1011",
+      "description": "Recycled Kraft Gift Wrap"
+    },
+    {
+      "stock_code": "SKU1003",
+      "description": "Artisan Scented Candle"
+    },
+    {
+      "stock_code": "SKU1015",
+      "description": "Botanical Coaster Pack"
+    },
+    {
+      "stock_code": "SKU1001",
+      "description": "Ceramic Coffee Mug Set"
+    },
+    {
+      "stock_code": "SKU1004",
+      "description": "Stainless Travel Tumbler"
+    },
+    {
+      "stock_code": "SKU1008",
+      "description": "Glass Spice Jar Pack"
+    },
+    {
+      "stock_code": "SKU1013",
+      "description": "Leather Bound Journal"
+    },
+    {
+      "stock_code": "SKU1019",
+      "description": "Wooden Picture Frame"
+    },
+    {
+      "stock_code": "SKU1014",
+      "description": "Copper Measuring Spoon Set"
+    }
+  ],
+  "split_sizes": {
+    "train_rows": 280,
+    "validation_rows": 80,
+    "test_rows": 80,
+    "train_weeks": 28,
+    "validation_weeks": 8,
+    "test_weeks": 8
+  },
+  "selected_model_metrics": {
+    "model_name": "Ridge Regression",
+    "val_mae": 24.2977,
+    "val_rmse": 31.3912,
+    "val_wape": 28.05,
+    "test_mae": 60.6278,
+    "test_rmse": 68.669,
+    "test_wape": 47.03,
+    "training_duration_sec": 0.0048,
+    "prediction_latency_ms": 0.0271
+  },
+  "total_training_duration_sec": 0.2798,
+  "model_comparison": [
+    {
+      "model_name": "Naive Last-Week Baseline",
+      "val_mae": 32.025,
+      "val_rmse": 42.2732,
+      "val_wape": 36.98,
+      "test_mae": 37.05,
+      "test_rmse": 46.9941,
+      "test_wape": 28.74,
+      "training_duration_sec": 0.0,
+      "prediction_latency_ms": 0.0003
+    },
+    {
+      "model_name": "Ridge Regression",
+      "val_mae": 24.2977,
+      "val_rmse": 31.3912,
+      "val_wape": 28.05,
+      "test_mae": 60.6278,
+      "test_rmse": 68.669,
+      "test_wape": 47.03,
+      "training_duration_sec": 0.0048,
+      "prediction_latency_ms": 0.0271
+    },
+    {
+      "model_name": "HistGradientBoostingRegressor",
+      "val_mae": 28.5927,
+      "val_rmse": 36.6812,
+      "val_wape": 33.01,
+      "test_mae": 68.5981,
+      "test_rmse": 76.4379,
+      "test_wape": 53.21,
+      "training_duration_sec": 0.275,
+      "prediction_latency_ms": 0.0557
+    }
+  ],
+  "actual_vs_predicted": {
+    "SKU1001": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 140.0,
+        "predicted_units": 90.62
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 67.0,
+        "predicted_units": 91.78
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 212.0,
+        "predicted_units": 90.22
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 167.0,
+        "predicted_units": 86.78
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 68.0,
+        "predicted_units": 79.63
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 135.0,
+        "predicted_units": 77.58
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 150.0,
+        "predicted_units": 80.0
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 98.0,
+        "predicted_units": 0.0
+      }
+    ],
+    "SKU1003": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 179.0,
+        "predicted_units": 88.08
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 113.0,
+        "predicted_units": 86.71
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 135.0,
+        "predicted_units": 83.33
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 120.0,
+        "predicted_units": 80.36
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 178.0,
+        "predicted_units": 79.5
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 167.0,
+        "predicted_units": 79.66
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 171.0,
+        "predicted_units": 77.0
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 115.0,
+        "predicted_units": 0.0
+      }
+    ],
+    "SKU1004": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 74.0,
+        "predicted_units": 88.81
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 90.0,
+        "predicted_units": 92.44
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 147.0,
+        "predicted_units": 95.51
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 148.0,
+        "predicted_units": 89.27
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 128.0,
+        "predicted_units": 85.27
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 144.0,
+        "predicted_units": 84.85
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 178.0,
+        "predicted_units": 84.17
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 106.0,
+        "predicted_units": 0.0
+      }
+    ],
+    "SKU1005": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 191.0,
+        "predicted_units": 87.28
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 116.0,
+        "predicted_units": 85.41
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 192.0,
+        "predicted_units": 85.05
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 150.0,
+        "predicted_units": 80.31
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 157.0,
+        "predicted_units": 74.36
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 149.0,
+        "predicted_units": 75.21
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 181.0,
+        "predicted_units": 74.34
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 104.0,
+        "predicted_units": 0.0
+      }
+    ],
+    "SKU1008": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 119.0,
+        "predicted_units": 78.74
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 120.0,
+        "predicted_units": 73.96
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 115.0,
+        "predicted_units": 72.23
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 148.0,
+        "predicted_units": 66.78
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 106.0,
+        "predicted_units": 66.35
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 99.0,
+        "predicted_units": 68.74
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 95.0,
+        "predicted_units": 66.89
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 76.0,
+        "predicted_units": 0.0
+      }
+    ],
+    "SKU1011": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 174.0,
+        "predicted_units": 97.2
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 123.0,
+        "predicted_units": 94.15
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 149.0,
+        "predicted_units": 90.38
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 166.0,
+        "predicted_units": 86.29
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 195.0,
+        "predicted_units": 84.91
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 158.0,
+        "predicted_units": 84.08
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 133.0,
+        "predicted_units": 78.97
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 127.0,
+        "predicted_units": 0.0
+      }
+    ],
+    "SKU1013": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 158.0,
+        "predicted_units": 88.54
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 78.0,
+        "predicted_units": 86.56
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 130.0,
+        "predicted_units": 82.92
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 149.0,
+        "predicted_units": 79.36
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 163.0,
+        "predicted_units": 76.93
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 104.0,
+        "predicted_units": 74.69
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 131.0,
+        "predicted_units": 71.11
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 94.0,
+        "predicted_units": 0.0
+      }
+    ],
+    "SKU1014": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 180.0,
+        "predicted_units": 68.57
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 118.0,
+        "predicted_units": 70.76
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 91.0,
+        "predicted_units": 66.63
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 92.0,
+        "predicted_units": 61.0
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 137.0,
+        "predicted_units": 63.88
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 115.0,
+        "predicted_units": 67.06
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 114.0,
+        "predicted_units": 64.64
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 43.0,
+        "predicted_units": 0.0
+      }
+    ],
+    "SKU1015": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 106.0,
+        "predicted_units": 92.83
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 142.0,
+        "predicted_units": 93.3
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 147.0,
+        "predicted_units": 90.36
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 175.0,
+        "predicted_units": 86.43
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 213.0,
+        "predicted_units": 81.99
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 120.0,
+        "predicted_units": 76.45
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 87.0,
+        "predicted_units": 70.42
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 91.0,
+        "predicted_units": 0.0
+      }
+    ],
+    "SKU1019": [
+      {
+        "week_start": "2025-11-10",
+        "actual_units": 101.0,
+        "predicted_units": 77.09
+      },
+      {
+        "week_start": "2025-11-17",
+        "actual_units": 88.0,
+        "predicted_units": 73.14
+      },
+      {
+        "week_start": "2025-11-24",
+        "actual_units": 69.0,
+        "predicted_units": 74.29
+      },
+      {
+        "week_start": "2025-12-01",
+        "actual_units": 114.0,
+        "predicted_units": 71.12
+      },
+      {
+        "week_start": "2025-12-08",
+        "actual_units": 118.0,
+        "predicted_units": 75.2
+      },
+      {
+        "week_start": "2025-12-15",
+        "actual_units": 143.0,
+        "predicted_units": 75.45
+      },
+      {
+        "week_start": "2025-12-22",
+        "actual_units": 76.0,
+        "predicted_units": 73.89
+      },
+      {
+        "week_start": "2025-12-29",
+        "actual_units": 53.0,
+        "predicted_units": 0.0
+      }
+    ]
+  }
+}
